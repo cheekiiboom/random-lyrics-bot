@@ -1,0 +1,11 @@
+{
+  "firebase": {
+    "projectId": "your-project-id",
+    "storageBucket": "your-project-id.appspot.com",
+    "locationId": "us-east1"
+  },
+  "functions": {
+    "region": "us-east1"
+  }
+}
+

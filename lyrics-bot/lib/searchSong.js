@@ -1,0 +1,30 @@
+const axios = require('axios');
+const { checkOptions, getTitle } = require('./utils');
+
+const searchUrl = 'https://api.genius.com/search?q=';
+
+/**
+ * @param {{apiKey: string, artist: string, authHeader: boolean}} options
+ */
+module.exports = async function (options) {
+	try {
+		let { apiKey, artist, authHeader = false } = options;
+		const reqUrl = `${searchUrl}${encodeURIComponent(artist)}`;
+		const headers = {
+			Authorization: 'Bearer ' + apiKey
+		};
+		let { data } = await axios.get(
+			authHeader ? reqUrl : `${reqUrl}&access_token=${apiKey}`,
+			authHeader && { headers }
+		);
+		if (data.response.hits.length === 0) return null;
+		const results = data.response.hits.map((val) => {
+			const { full_title, song_art_image_url, id, url } = val.result;
+			return { id, title: full_title, albumArt: song_art_image_url, url };
+		});
+		// return a random song
+		return results[Math.floor(Math.random() * results.length)];
+	} catch (e) {
+		throw e;
+	}
+};
